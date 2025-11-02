@@ -1,0 +1,173 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Dashboard Layout */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #0d6efd; /* Blue theme */
+  color: #fff;
+  width: 220px;
+  transition: width 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar.collapsed {
+  width: 60px;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.sidebar .logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.toggle-btn {
+  cursor: pointer;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+}
+.nav-links a {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  transition:  0.2s;
+  position: relative;
+}
+.nav-links a:hover {
+  background-color: #0056b3;
+}
+.nav-links a svg {
+  margin-right: 1rem;
+  min-width: 20px;
+}
+.nav-links a[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  background-color: #f5f6fa;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Cards */
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+/* Form + Table Side by Side */
+.card-container {
+  display: flex;
+  gap: 2rem;
+}
+.card-container .card {
+  width: 80%;
+}
+
+form input,
+form select {
+  margin-right: 10px; /* space between inputs */
+  margin-bottom: 10px; /* space below each row */
+  padding: 6px 8px;
+  width: 100%; /* optional to make them uniform */
+}
+form {
+  display: flex;
+  gap: 10px; /* adds spacing between elements in a row */
+  flex-wrap: wrap; /* allows wrapping if screen is small */
+}
+
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.table th, .table td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: left;
+}
+.table th {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* Buttons */
+.button {
+  background-color: #0d6efd;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.button:hover {
+  background-color: #0056b3;
+}
+.button.secondary {
+  background-color: #6c757d;
+}
+.button.secondary:hover {
+  background-color: #5a6268;
+}
+
+/* Input Fields */
+input, select {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  padding: 2%;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .card-container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 60px;
+  }
+  .sidebar.collapsed {
+    width: 0;
+  }
+}
